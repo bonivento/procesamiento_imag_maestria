@@ -1,0 +1,45 @@
+escena,tipo,agua_cc,hojas_regadas,notas
+001,fondo,0,0,Solo terreno de referencia - sin hojas de banano
+002,controlado,0,0,COMPLETAR: hojas sin agua (baseline)
+003,controlado,0,0,COMPLETAR
+004,controlado,0,0,COMPLETAR
+005,controlado,5,0,COMPLETAR: primera aplicación de agua
+006,controlado,5,0,COMPLETAR
+007,controlado,5,0,COMPLETAR
+008,controlado,10,0,COMPLETAR
+009,controlado,10,0,COMPLETAR
+010,controlado,10,0,COMPLETAR
+011,controlado,15,0,COMPLETAR
+012,controlado,15,0,COMPLETAR
+013,controlado,15,0,COMPLETAR
+014,controlado,20,0,COMPLETAR
+015,controlado,20,0,COMPLETAR
+016,controlado,20,0,COMPLETAR
+017,controlado,25,0,COMPLETAR
+018,controlado,25,0,COMPLETAR
+019,controlado,25,0,COMPLETAR
+020,controlado,30,0,COMPLETAR
+021,controlado,30,0,COMPLETAR
+022,controlado,30,0,COMPLETAR
+023,controlado,35,0,COMPLETAR
+024,controlado,35,0,COMPLETAR
+025,controlado,35,0,COMPLETAR
+026,controlado,40,0,COMPLETAR
+027,controlado,40,0,COMPLETAR
+028,controlado,40,0,COMPLETAR
+029,controlado,45,0,COMPLETAR
+030,controlado,45,0,COMPLETAR
+031,controlado,45,0,COMPLETAR
+032,controlado,50,0,COMPLETAR
+033,controlado,50,0,COMPLETAR
+034,controlado,50,0,COMPLETAR
+035,controlado,55,0,COMPLETAR
+036,controlado,55,0,COMPLETAR
+037,controlado,55,0,COMPLETAR
+038,controlado,60,0,COMPLETAR
+039,controlado,60,0,COMPLETAR
+040,controlado,60,0,COMPLETAR
+041,no_controlado,,0,Agua regada no cuantificada
+042,no_controlado,,0,Agua regada no cuantificada
+043,no_controlado,,0,Agua regada no cuantificada
+044,no_controlado,,0,Agua regada no cuantificada

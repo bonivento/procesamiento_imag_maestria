@@ -1,0 +1,56 @@
+# ── Imágenes RAW del dron (915 MB) ─────────────────────────────────────────
+DCIM/
+
+# ── Salidas del pipeline (5.5 GB) ──────────────────────────────────────────
+outputs/
+
+# ── Archivos misceláneos / logs del dron ───────────────────────────────────
+MISC/
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+analysis/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# ── Jupyter ─────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── LaTeX — archivos auxiliares de compilación ──────────────────────────────
+Tesis maestria/*.aux
+Tesis maestria/*.bbl
+Tesis maestria/*.bcf
+Tesis maestria/*.blg
+Tesis maestria/*.fdb_latexmk
+Tesis maestria/*.fls
+Tesis maestria/*.log
+Tesis maestria/*.lof
+Tesis maestria/*.lot
+Tesis maestria/*.out
+Tesis maestria/*.run.xml
+Tesis maestria/*.synctex.gz
+Tesis maestria/*.toc
+Tesis maestria/main_tmp.*
+
+# ── PDF compilado (se puede regenerar; excluir si es grande) ─────────────────
+# Descomenta la siguiente línea si no quieres versionar el PDF:
+# Tesis maestria/*.pdf
+
+# ── Scripts de desbloqueo temporales ────────────────────────────────────────
+unblock*.ps1
+check_stream.ps1
+
+# ── Archivos temporales / sistema ───────────────────────────────────────────
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+.fseventsd/
+desktop.ini
+test_pil.png
+
+# ── Claude Code (memoria del asistente, no es código del proyecto) ───────────
+.claude/

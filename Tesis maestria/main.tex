@@ -1,0 +1,907 @@
+% !TEX program = xelatex
+% Plantilla base (IEEE) — completa los datos y pega tu contenido.
+\documentclass[12pt]{article}
+
+% Idioma y tipografía
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes} % alternativa tipo Times incluida normalmente (evita warnings de Times New Roman)
+
+% Márgenes (APA 7: 1 in = 2.54 cm)
+\usepackage[margin=2.54cm]{geometry}
+\setlength{\headheight}{14.5pt} % evita warning de fancyhdr
+
+% Interlineado (APA 7: doble espacio en el texto)
+\usepackage{setspace}
+\doublespacing
+
+% Sangría y espaciado entre párrafos
+\setlength{\parindent}{1.27cm} % 0.5 in
+\setlength{\parskip}{0pt}
+
+% Encabezados y pies
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[R]{\thepage}%
+}
+
+% Tablas/figuras y utilidades
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{makecell}
+\usepackage{csquotes}
+\usepackage{ifthen}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% Índices (tabla de contenidos y listas)
+\usepackage{tocloft}
+% Suprime los títulos auto-generados por \tableofcontents, \listoftables y \listoffigures
+% para evitar que aparezcan duplicados junto a los títulos manuales de cada sección.
+\renewcommand{\cfttoctitlefont}{}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{0pt}
+\renewcommand{\cftloftitlefont}{}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{0pt}
+\renewcommand{\cftlottitlefont}{}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{0pt}
+
+% Evita que babel (español) renombre "table" como "Cuadro"
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\listtablename}{Índice de tablas}}
+% Vacía los nombres de sección de los índices (evita duplicación con títulos manuales)
+\addto\captionsspanish{\renewcommand{\contentsname}{}}
+\addto\captionsspanish{\renewcommand{\listfigurename}{}}
+\addto\captionsspanish{\renewcommand{\listtablename}{}}
+
+
+\usepackage[
+  style=ieee,
+  backend=biber,
+  sortcites=true,
+  natbib=true
+]{biblatex}
+\addbibresource{references.bib}
+\usepackage{titlesec}
+\titleformat{\section}
+  {\centering\bfseries}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsection}
+  {\bfseries}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsubsection}
+  {\bfseries\itshape}
+  {}
+  {0pt}
+  {}
+
+
+% Metadatos (completa)
+\newcommand{\Titulo}{Desarrollo de un modelo computacional para la estimación de la película de agua libre en hojas de banano (musa) por medio de imágenes multiespectrales}
+\newcommand{\Autor}{Marcelo Jose Bonivento Duchemin}
+\newcommand{\Facultad}{Facultad de Ingeniería}
+\newcommand{\Programa}{Maestría en Ingeniería}
+\newcommand{\Anio}{2025}
+\newcommand{\TipoTrabajo}{Trabajo de grado para optar al título de magíster en ingeniería}
+\newcommand{\DirectorTitulo}{Director}
+\newcommand{\DirectorNombre}{Miguel Polo Castañeda}
+\newcommand{\DirectorGrado}{Magíster en ingeniería}
+\newcommand{\CodirectorNombre}{Alexander Espinosa Valdez}
+\newcommand{\CodirectorGrado}{Magíster en ingeniería}
+\newcommand{\LogoArchivo}{logo.png} % Sube/reemplaza el logo con este nombre
+\newcommand{\DeclaracionOriginalidadTexto}{Yo, \Autor, declaro que este trabajo de grado para optar al título de magíster de la Universidad del Magdalena no ha sido presentado para optar a un título, ya sea en igual forma o con variaciones, en esta o cualquier otra universidad.}
+\newcommand{\ResumenTexto}{%
+El cultivo de banano (\textit{Musa} spp.) en el departamento del Magdalena, Colombia, está expuesto a pérdidas fitosanitarias significativas ocasionadas por hongos foliares como la Sigatoka negra (\textit{Pseudocercospora fijiensis}), cuyo ciclo de infección requiere la presencia de una película de agua libre sobre la superficie de las hojas. La cuantificación no invasiva de esta película a escala de parcela carece de solución operativa con los métodos convencionales (sensores de resistencia, modelos meteorológicos). Este trabajo presenta el desarrollo y validación de un modelo computacional para estimar el volumen de agua libre en hojas de banano mediante imágenes multiespectrales adquiridas con un vehículo aéreo no tripulado (UAV) DJI Phantom 4 Multispectral (P4M), equipado con cinco bandas espectrales en el rango visible--infrarrojo cercano (450--840\,nm). Se diseñó un experimento controlado de 44 escenas con volúmenes de agua conocidos (0--60\,cm\textsuperscript{3}), sobre el cual se calcularon 14 índices espectrales y se evaluó su separabilidad mediante la distancia de Jeffries-Matusita (JM). El índice NIR/Verde (NIR\_G) obtuvo la mayor separabilidad ($d_\mathrm{JM} = 1{,}236$), seguido por NDWI y GNDVI ($d_\mathrm{JM} = 1{,}227$). La segmentación de hojas se realizó con agrupamiento \textit{k}-medias sobre características banana-específicas (NDRE, NIR\_G, CI\textsubscript{re}), y el modelo de regresión se calibró aplicando un esquema de aumentación de datos que generó ${\approx}37{,}250$ muestras a partir de 39 escenas originales. La regresión lineal múltiple presentó el mejor desempeño en validación cruzada dejando-uno-fuera (RMSE\,$= 12{,}15$\,cm\textsuperscript{3}; $R^2 = 0{,}578$), superando al \textit{Random Forest} y al modelo polinomial. Las predicciones sobre escenas no controladas estimaron volúmenes entre 0 y 52\,cm\textsuperscript{3}, dentro del rango experimental. Los resultados demuestran la viabilidad del enfoque como herramienta de monitoreo fitosanitario de precisión para el cultivo de banano, aun con la limitación espectral que implica la ausencia de una banda de onda corta media (SWIR) en el sensor.%
+}
+\newcommand{\PalabrasClave}{teledetección; película de agua libre; banano (\textit{Musa} spp.); índices vegetativos; UAV; agricultura de precisión}
+\newcommand{\PreliminaresDesdePaginaDos}{true}
+
+
+\title{\Titulo}
+\author{\Autor}
+\date{}
+
+\begin{document}
+
+% Portada (según tu ejemplo)
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{3cm}
+
+  {\Large\bfseries \Titulo\par}
+
+  \vfill
+  {\Autor\par}
+  \vspace{1cm}
+
+  % Logo centrado (asegúrate de subir el archivo como logo.png)
+  \IfFileExists{\LogoArchivo}{\includegraphics[width=2.5cm]{\LogoArchivo}\par}{}
+  \vspace{0.8cm}
+
+  {\Facultad\par}
+  {\Programa\par}
+  {\Anio\par}
+\end{titlepage}
+
+% Contraportada (según tu ejemplo)
+% Nota: la portada/contraportada NO debe ir a doble espacio (para que quepa en una sola página).
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{2} % contraportada = ii (en romanos minúsculos); portada sin numeración
+% \begingroup en vez de \begin{titlepage}: evita que el entorno titlepage
+% resetee el contador de página a 1 en cada uso.
+\begingroup
+  \thispagestyle{plain}
+  \centering
+  \singlespacing
+
+  \vspace*{2.6cm}
+  {\Large\bfseries \Titulo\par}
+
+  \vspace{2.6cm}
+  {\Autor\par}
+
+  \vspace{1.6cm}
+  {\TipoTrabajo\par}
+
+  \vspace{1.6cm}
+  {\DirectorTitulo\par}
+  \vspace{0.35cm}
+  {\itshape \DirectorNombre\par}
+  {\DirectorGrado\par}
+  \vspace{0.45cm}
+  {\itshape \CodirectorNombre\par}
+  {\CodirectorGrado\par}
+
+  \vfill
+  \IfFileExists{\LogoArchivo}{\includegraphics[width=2.2cm]{\LogoArchivo}\par}{}
+  \vspace{0.6cm}
+  {\Facultad\par}
+  {\Programa\par}
+  {\Anio\par}
+\endgroup
+
+% A partir de aquí: preliminares en romanos.
+% Requisito: contraportada inicia en ii, y continúa secuencialmente hasta lista de figuras.
+% (ya quedó configurado antes de la contraportada)
+
+% Nota de aceptación — página iii (romanos)
+\clearpage
+\begingroup
+  \thispagestyle{plain}
+  \singlespacing
+
+  \vspace*{2cm}
+  \begin{center}
+    \textbf{Nota de aceptación}
+  \end{center}
+
+  \vspace{1.8cm}
+
+  % Líneas para firmas (evaluadores)
+  \noindent\hfill\makebox[7.5cm]{\hrulefill}\par
+  \noindent\hfill\makebox[7.5cm]{\hrulefill}\par
+  \noindent\hfill\makebox[7.5cm]{\hrulefill}\par
+
+  \vspace{1.2cm}
+  \noindent\hfill\begin{minipage}{7.5cm}
+    \raggedleft
+    \rule{7.5cm}{0.4pt}\\
+    Evaluador\\
+    Comité de evaluación
+  \end{minipage}\par
+
+  \vfill
+\endgroup
+
+% Declaratoria de originalidad — página iv (romanos)
+\clearpage
+\begingroup
+  \thispagestyle{plain}
+  \singlespacing
+
+  \vspace*{2cm}
+  \begin{center}
+    \textbf{Declaratoria de originalidad}
+  \end{center}
+
+  \vspace{2cm}
+
+  {\DeclaracionOriginalidadTexto\par}
+
+  \vspace{2cm}
+
+  {\itshape \Autor\par}
+
+  \vfill
+\endgroup
+
+% Resumen — página v (romanos)
+\clearpage
+\begingroup
+  \thispagestyle{plain}
+  \singlespacing
+
+  \vspace*{2cm}
+  \begin{center}
+    \textbf{Resumen}
+  \end{center}
+
+  \vspace{1.5cm}
+  {\ResumenTexto\par}
+
+  \vspace{1.2cm}
+  \noindent\textbf{Palabras clave:} \PalabrasClave
+
+  \vfill
+\endgroup
+
+% Tabla de contenidos — página vi (romanos)
+\clearpage
+\begingroup
+  \thispagestyle{plain}
+  \singlespacing
+  \vspace*{2cm}
+  \begin{center}
+    \textbf{Tabla de contenidos}
+  \end{center}
+  \vspace{0.5cm}
+  \tableofcontents
+\endgroup
+
+% Lista de tablas — página vii (romanos)
+\clearpage
+\begingroup
+  \thispagestyle{plain}
+  \singlespacing
+  \vspace*{2cm}
+  \begin{center}
+    \textbf{Lista de tablas}
+  \end{center}
+  \vspace{0.5cm}
+  \listoftables
+\endgroup
+
+% Lista de figuras — página viii (romanos)
+\clearpage
+\begingroup
+  \thispagestyle{plain}
+  \singlespacing
+  \vspace*{2cm}
+  \begin{center}
+    \textbf{Lista de figuras}
+  \end{center}
+  \vspace{0.5cm}
+  \listoffigures
+\endgroup
+
+% Desde aquí inicia el cuerpo en arábigos (1,2,3,...)
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\doublespacing  % Restaura el doble espacio para el cuerpo del documento
+
+% Recomendaciones (comentarios)
+% - Dejar un solo salto de línea entre párrafos (ENTER).
+% - Para un nuevo capítulo/parte usar salto de página (\\clearpage).
+% - Usar subtítulos consistentemente y cuidar espaciado, mayúsculas y puntuación.
+% - Redacción en tercera persona (evitar “yo”, “nosotros”; usar “la presente investigación”, “este proyecto”).
+% - Usar \\section, \\subsection, \\subsubsection para generar TOC/listas automáticamente.
+
+% =========================
+% Estructura por capítulos (títulos sin numeración)
+% Capítulo 1 centrado
+% Introducción y Motivación/Antenecedentes dentro del Capítulo 1
+% =========================
+
+\section*{Capítulo 1}
+\addcontentsline{toc}{section}{Capítulo 1}
+
+\subsection*{Introducción}
+\addcontentsline{toc}{subsection}{Introducción}
+
+El sector agrícola se enfrenta al desafío permanente de incrementar la productividad y la sanidad de los cultivos en un contexto de cambio climático que intensifica tanto la frecuencia de eventos de precipitación como la variabilidad de la humedad ambiental \cite{ref27,ref28}. En cultivos perennes de alto valor económico como el banano (\textit{Musa} spp.), la presencia de una película de agua libre sobre la superficie foliar constituye el factor desencadenante de los principales ciclos de infección fúngica, dado que patógenos como \textit{Pseudocercospora fijiensis} ---causante de la Sigatoka negra--- requieren condiciones de mojado foliar sostenido para la germinación de esporas y la penetración de tejidos \cite{ref10,ref11}. La cuantificación precisa de esta película es, por tanto, un requisito para el diseño de sistemas de alerta fitosanitaria y la optimización de aplicaciones fungicidas \cite{ref33,ref90}.
+
+Sin embargo, los métodos disponibles para estimar la película de agua libre adolecen de limitaciones operativas que restringen su aplicación a escala de parcela: los sensores electrónicos de resistencia o capacitancia requieren instalación física en el dosel y ofrecen mediciones puntuales; los modelos meteorológicos dependen de redes de estaciones con alta densidad espacial; y las técnicas de imagen de campo a alta resolución no escalan a coberturas de hectáreas \cite{ref21,ref34,ref35}. La teledetección mediante UAV equipados con sensores multiespectrales ofrece una alternativa no invasiva, de alta resolución espacial y de cobertura extensiva, que ha demostrado utilidad creciente en el monitoreo de parámetros fisiológicos de cultivos \cite{ref57,ref64,ref90}.
+
+En este marco, la presente investigación desarrolla y valida un modelo computacional que integra la adquisición de imágenes multiespectrales con un UAV DJI Phantom 4 Multispectral, el cálculo de índices espectrales sensibles a la humedad superficial, la segmentación automática de la máscara foliar del banano y un modelo de regresión calibrado mediante un experimento controlado de aplicación de volúmenes conocidos de agua libre. La escasez de escenas etiquetadas ---limitación inherente a este tipo de experimentos--- se aborda mediante un esquema de aumentación de datos espectrales que combina remuestreo bootstrap, perturbación gaussiana y mezclado espectral.
+
+El documento está organizado del siguiente modo. El Capítulo~1 contextualiza el problema de la película de agua libre en el entorno del cultivo de banano en el Magdalena y establece los objetivos de investigación. El Capítulo~2 desarrolla el marco teórico sobre la dinámica foliar del agua, la teledetección multiespectral con UAV y los modelos computacionales de aprendizaje automático aplicados a la agronomía. El Capítulo~3 describe los materiales y métodos: sensor, diseño experimental, preprocesamiento, segmentación, cálculo de índices y modelo de estimación. El Capítulo~4 presenta y discute los resultados de separabilidad espectral, calibración y predicción. Finalmente, las Conclusiones sintetizan los hallazgos, las limitaciones del enfoque y las líneas de trabajo futuro.
+
+\subsection*{Motivación y antecedentes}
+\addcontentsline{toc}{subsection}{Motivación y antecedentes}
+En Colombia, aproximadamente 112 millones de hectáreas corresponden a áreas rurales, de las cuales cerca de 43 millones se destinan al uso agropecuario, lo que representa el 38,9\% de dicha superficie. Dentro de esta, alrededor de 8,5 millones de hectáreas se utilizan para actividades agrícolas. En el departamento del Magdalena, se reportan cerca de 1,1 millones de hectáreas con vocación agrícola, siendo el banano el cultivo de mayor relevancia, al concentrar cerca del 47\% de la producción agrícola departamental \cite{ref1}.
+
+En este contexto, el banano se posiciona como el tercer producto de exportación de Colombia, desempeñando un papel estratégico en la economía nacional y, de manera particular, en el departamento del Magdalena. Se estima que entre el 15\% y el 20\% de las exportaciones de banano del país se originan en este territorio, lo que contribuye aproximadamente con el 43,7\% del PIB agrícola departamental, según el informe del Ministerio de Agricultura y Desarrollo Rural de 2021 y boletines de la Asociación de Bananeros del Magdalena y La Guajira (ASBAMA) \cite{ref2,ref3}.
+
+Esta alta concentración productiva y exportadora convierte al cultivo de banano en un sistema estratégico que demanda mejoras tecnológicas en el manejo del agua, la protección fitosanitaria y la eficiencia de las prácticas agrícolas, especialmente bajo escenarios de variabilidad climática en el Magdalena \cite{ref4,ref5}.
+
+En el departamento del Magdalena, la convergencia de temperaturas medias entre 26 a 29~\textdegree C, una elevada humedad relativa y regímenes de lluvia bimodales, sumados a periodos de intensa radiación solar, optimiza el ciclo de vida de diversos patógenos \cite{ref6,ref7}. Estas condiciones no solo favorecen la severidad de la Sigatoka negra (\textit{Pseudocercospora fijiensis}), sino que también impulsan la dispersión de otros hongos foliares como la Sigatoka amarilla (\textit{P.\ musicola}) y la Mancha por Cordana (\textit{Cordana musae}) \cite{ref8,ref9,ref10}. Dichos microorganismos dependen estrictamente de la presencia de una lámina de agua libre sobre la superficie foliar para los procesos de germinación y penetración estomática \cite{ref11}.
+
+Esta lámina de agua libre —también conocida como película de agua libre— se forma sobre la superficie foliar del banano por acción de la lluvia, rocío, condensación atmosférica y aplicaciones de riego por aspersión, persistiendo durante períodos críticos de alta humedad relativa \cite{ref12}. Según estudios recientes sobre dinámica de humectación en superficies vegetales tropicales, esta película proporciona el medio acuoso esencial para la germinación de conidios, la movilidad de zoosporas y la penetración de patógenos a través de estomas y cutículas, incrementando significativamente la severidad de infecciones foliares en condiciones de alta humedad \cite{ref13}.
+
+La cuantificación precisa de la formación, espesor y duración de esta película de agua libre resulta crucial para el diseño de estrategias fitosanitarias predictivas y eficientes en el Magdalena. Investigaciones cuantitativas han demostrado que períodos de mojado foliar superiores a 12 horas —condiciones frecuentes en el departamento durante la segunda época lluviosa— elevan las tasas de infección hasta en un 300\% para patógenos como \textit{Pseudocercospora} spp., haciendo indispensable la estimación de esta película en hojas de banano locales. Esta necesidad se acentúa ante la variabilidad climática proyectada, que alterará los patrones de humedad superficial y, por ende, las ventanas de riesgo epidemiológico para el sector bananero \cite{ref14}.
+
+En la práctica agronómica, la variable que más se aproxima a la cuantificación de la película de agua libre es la duración de mojado foliar (\textit{leaf wetness duration}, LWD), medida con sensores electrónicos instalados en el dosel del cultivo o en estaciones agrometeorológicas \cite{ref15}. Estos dispositivos imitan la superficie de una hoja y detectan la presencia de agua mediante cambios en la conductividad eléctrica o en la constante dieléctrica de la superficie censada permitiendo registrar en continuo los periodos en que existe una película líquida sobre la interfaz aire‑hoja. Aunque estos sensores no distinguen el espesor exacto de la película, sí proporcionan una medida operacionalmente robusta del tiempo efectivo en que la superficie permanece recubierta por agua, parámetro clave en los modelos epidemiológicos de enfermedades fungosas \cite{ref16}.
+
+De forma complementaria, diversos estudios han empleado técnicas de laboratorio basadas en gotas controladas para caracterizar la humectabilidad de la superficie foliar y, de manera indirecta, inferir la dinámica de formación de la película de agua libre. Ensayos de ángulo de contacto estático y dinámico, volumen crítico de gota y capacidad de retención de agua se realizan depositando microgotas de 5--50~\textmu L sobre hojas reales o sobre ``hojas artificiales'', y registrando su geometría mediante cámaras de alta resolución. Estos ensayos permiten cuantificar la hidrofobicidad, la retención de agua y la redistribución de gotas en función de la rugosidad y la química superficial, ofreciendo parámetros que luego se integran en modelos de película de agua a escala de hoja \cite{ref17,ref18}.
+
+Más recientemente, se han explorado técnicas ópticas avanzadas para estimar el espesor y la distribución espacial de películas de agua muy delgadas sobre tejidos vegetales. Microscopías interferométricas y de coherencia óptica permiten detectar variaciones submicrométricas en la altura de la superficie, lo que posibilita reconstruir el perfil topográfico de la película de agua en tiempo real sobre hojas y otros tejidos vegetales \cite{ref19}. Paralelamente, enfoques de visión por computador combinados con aprendizaje profundo se han utilizado para discriminar automáticamente superficies secas y húmedas en hojas de cultivos como fresa, a partir de imágenes RGB de alta resolución, abriendo la posibilidad de estimar la extensión superficial de la película de agua sin contacto físico \cite{ref20}.
+
+A escala de parcela y región, la película de agua libre se estima de manera indirecta mediante modelos físicos o híbridos que relacionan la LWD con variables meteorológicas, tales como temperatura del aire, humedad relativa, radiación solar, lluvia y viento. Estos modelos van desde formulaciones empíricas calibradas localmente hasta esquemas mecanísticos simplificados que representan la formación y evaporación de la película en función del balance de energía en la superficie foliar \cite{ref21}. En estudios recientes, modelos de aprendizaje automático alimentados con series de tiempo de estaciones agrometeorológicas han mostrado alta capacidad predictiva de la LWD, lo cual los convierte en herramientas prometedoras para mapear el riesgo de infección foliar en distintos cultivos sin necesidad de cubrir extensivamente el territorio con sensores físicos \cite{ref22}.
+
+En este contexto, la agricultura de precisión integra estas estimaciones mediante teledetección, la cual obtiene datos espaciales sobre cultivos, permitiendo ajustes precisos en prácticas agrícolas. Mediante imágenes multiespectrales, se estima la película de agua libre en plantas de banano de forma no invasiva, identificando zonas de riesgo de infección para acciones oportunas del agricultor \cite{ref23,ref24}. Estas imágenes capturan el espectro electromagnético en bandas visibles e infrarrojas; avances en sensores permiten extraer información clave para procesamiento posterior.
+
+Así, esta investigación desarrolla un modelo computacional basado en imágenes multiespectrales para estimar la película de agua libre en hojas de banano, facilitando detección temprana de enfermedades y gestión eficiente, alineada con necesidades del sector bananero en Magdalena.
+
+\subsection*{Objetivos}
+\addcontentsline{toc}{subsection}{Objetivos}
+
+\subsubsection*{Objetivo general}
+\addcontentsline{toc}{subsubsection}{Objetivo general}
+Desarrollar un modelo computacional para estimar la película de agua libre en hojas de banano utilizando imágenes multiespectrales.
+
+\subsubsection*{Objetivos específicos}
+\addcontentsline{toc}{subsubsection}{Objetivos específicos}
+\begin{itemize}
+  \item Definir un protocolo para la adquisición de imágenes multiespectrales que permita la captura de las imágenes de los cultivos manteniendo una estandarización en la toma de las imágenes.
+  \item Comparar diversos índices vegetativos presentes en la literatura y sus equivalencias en mm de agua para determinar el índice vegetativo que mejor se adapta para estimar la película de agua libre en las hojas de banano.
+  \item Desarrollar un algoritmo para estimar la película de agua libre en las hojas de banano utilizando el índice definido que permita estimar cuantitativamente la película de agua libre en hojas de banano.
+  \item Evaluar la precisión y eficiencia del método desarrollado con otros métodos tradicionales de estimación de la película de agua, como los sensores de lámina de agua, para identificar las ventajas y limitaciones de cada enfoque.
+\end{itemize}
+
+\clearpage
+\section*{Capítulo 2}
+\addcontentsline{toc}{section}{Capítulo 2}
+\subsection*{Marco teórico}
+\addcontentsline{toc}{subsection}{Marco teórico}
+El presente marco teórico establece los cimientos conceptuales necesarios para el desarrollo de un modelo computacional capaz de estimar la película de agua libre en hojas de banano. Se aborda desde la definición de la película de agua libre, dando un paso por la teledetección y los índices vegetativos en la agricultura de precisión.
+
+\subsubsection*{Película de agua libre}
+\addcontentsline{toc}{subsubsection}{Película de agua libre}
+
+La película de agua libre se define como la presencia de una capa delgada de agua líquida que permanece adherida a la superficie foliar y que se forma después de que las gotas se depositan y potencialmente ruedan o se evaporan en superficies hidrofóbicas, como las hojas del banano \cite{ref25,ref26}. Físicamente, ocurre cuando la tasa de condensación o precipitación supera la capacidad de drenaje o evaporación de la hoja \cite{ref25,ref26}.
+
+Esta película se da por la presencia de agua externa proveniente del rocío, lluvia, salpicadura o aspersión que, al entrar en contacto con la superficie altamente hidrofóbica de la hoja del banano, tiende a formar gotas con limitada expansión superficial y mayor escurrimiento o retención localizada \cite{ref29,ref30}. Se plantea que la distribución espacial y el tiempo de residencia del agua libre sobre la hoja, modulados por la hidrofobicidad superficial, condicionan la deposición, cobertura y persistencia del fungicida; por tanto, cambios en la película de agua libre pueden alterar la eficacia de control \cite{ref31}.
+
+En la Figura~\ref{fig:pelicula-agua-libre-banano} se observa cómo se manifiesta la película de agua libre en hojas de banano, evidenciando la presencia de agua adherida a la superficie foliar como resultado de la humectación y la retención localizada.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\linewidth]{pelicula de agua 2.jpeg}
+  \caption{Película de agua libre en hojas de banano. \textit{Fuente}. Elaboración propia.}
+  \label{fig:pelicula-agua-libre-banano}
+\end{figure}
+
+En fitopatología, esta película es el componente crítico de la duración de la humedad de la hoja. A diferencia de la humedad relativa, el agua libre es requisito absoluto para la germinación de ascosporas de hongos que causan enfermedades en la planta \cite{ref27,ref28}.
+
+Al medir la película de agua libre se reportan tres tipos de variables típicamente: (i) presencia/ausencia y duración (LWD, \textit{leaf wetness duration}) \cite{ref32,ref33}, (ii) fracción o área mojada (cobertura de gotas o película) \cite{ref34}, y con menor frecuencia (iii) cantidad equivalente \cite{ref35}. Esto se debe a que medir el espesor real de una película heterogénea sobre una hoja real en campo es difícil; por ello, la mayoría de los métodos son aproximaciones validadas para LWD o cobertura. Algunos métodos utilizados se mencionan en la Tabla~\ref{tab:metodos-lwd}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Métodos actuales en la literatura. \textit{Fuente}. Elaboración propia a partir de las fuentes citadas.}
+  \label{tab:metodos-lwd}
+  \begin{tabular}{@{}p{3.1cm}p{3.2cm}p{2.7cm}p{4.3cm}p{1.6cm}@{}}
+    \toprule
+    \textbf{Método} & \textbf{Qué entrega típicamente} & \textbf{Ventajas} & \textbf{Desventajas principales} & \textbf{Fuente} \\
+    \midrule
+    Sensores ``hoja artificial'' (capacitivos/resistivos) &
+    \textit{wet/dry}, LWD &
+    Continuo, barato, fácil de desplegar &
+    No mide hoja real; requiere calibración; \textit{proxy} vs.\ espesor; deriva por recubrimiento/suciedad/orientación &
+    \cite{ref36} \\
+    \addlinespace
+    RGB + visión por computador / CNN &
+    Área mojada, \textit{wet/dry}, LWD &
+    Alta resolución espacial; puede ser más ``directo'' que un sensor puntual &
+    Dependencia de luz/reflejos; oclusión; difícil para película delgada; generalización entre especies &
+    \cite{ref20,ref34} \\
+    \addlinespace
+    Termografía infrarroja (TIR) &
+    Segmentación de área mojada; LWD &
+    No contacto; útil para dinámica temporal si se controla el \textit{setup} &
+    Influencia de radiación/viento/emisividad; necesita correcciones y referencias para precisión &
+    \cite{ref37} \\
+    \addlinespace
+    Láser por reflexión (detección remota) &
+    Presencia de agua (\textit{wetness}) / transición \textit{wet--dry} &
+    Sensible; potencial para detección a distancia &
+    Dependencia de ángulo/geometría; calibración por superficie; instrumentación/alineación &
+    \cite{ref38} \\
+    \addlinespace
+    Modelos meteorológicos (físicos/empíricos/ML) &
+    LWD estimada (riesgo de mojado) &
+    Escalables (muchos puntos); útiles si no hay sensores &
+    No mide película; incertidumbre por microclima/canopia; necesita validación local &
+    \cite{ref39} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection*{Agricultura de precisión}
+\addcontentsline{toc}{subsubsection}{Agricultura de precisión}
+
+La agricultura de precisión se concibe como una estrategia de manejo que integra la recolección, procesamiento y análisis de datos espaciales y temporales del sistema suelo--planta--atmósfera, con el fin de tomar decisiones diferenciadas dentro del lote y ajustar las prácticas agrícolas a la variabilidad observada \cite{ref40}.
+
+En este enfoque, los insumos como agua, fertilizantes, agroquímicos y labores se aplican solo donde y cuando son necesarios, reemplazando los esquemas uniformes tradicionales por un manejo específico orientado a mejorar la eficiencia en el uso de recursos, la productividad, la calidad del producto y la sostenibilidad ambiental y económica del sistema productivo \cite{ref41,ref42,ref43}.
+
+De este modo, la agricultura de precisión se entiende simultáneamente como un paradigma de gestión basado en datos y como un conjunto articulado de tecnologías como sensores, sistemas de posicionamiento, SIG, modelos de análisis y toma de decisiones que permiten caracterizar y gestionar la heterogeneidad del territorio agrícola \cite{ref44}.
+
+Desde el punto de vista tecnológico, la agricultura de precisión se estructura en diferentes capas que abarcan: (i) la adquisición de datos, (ii) la comunicación, (iii) el análisis y (iv) la actuación en campo \cite{ref45}. La capa de percepción integra sensores de suelo (humedad, conductividad, nutrientes), estaciones meteorológicas, sensores de planta y plataformas de observación remota como satélites y vehículos aéreos no tripulados equipados con cámaras multiespectrales o hiperespectrales, que permiten capturar información de alta resolución sobre el estado del cultivo. Esta información es transmitida a través de redes de comunicación y plataformas de agricultura digital, donde se almacena y procesa, utilizando herramientas como sistemas de información geográfica, métodos geoespaciales y algoritmos de inteligencia artificial para generar mapas de variabilidad, zonas de manejo homogéneo y recomendaciones específicas de riego, fertilización y control fitosanitario \cite{ref46}. Finalmente, la capa de actuación comprende equipos y sistemas de aplicación de tasa variable, riego sectorizado y maquinaria guiada que ejecutan las decisiones derivadas del análisis de datos, cerrando el ciclo de retroalimentación entre monitoreo y manejo \cite{ref47}.
+
+En el cultivo de banano, la agricultura de precisión ha cobrado relevancia en los últimos años como herramienta para enfrentar desafíos productivos y fitosanitarios bajo escenarios de variabilidad y cambio climático. Estudios recientes destacan la integración de sensores de humedad del suelo, estaciones climáticas automáticas, imágenes obtenidas con drones y modelos de inteligencia artificial para optimizar el uso del agua, reducir la aplicación innecesaria de fungicidas y mejorar la detección temprana de enfermedades como la Sigatoka negra \cite{ref10}.
+
+Estos trabajos muestran que la caracterización detallada de la variabilidad espacial del vigor del cultivo, las condiciones microclimáticas y la severidad de enfermedades permite diseñar mapas de riesgo y estrategias de manejo diferenciado que incrementan la eficiencia técnica y la sostenibilidad del sistema bananero. En el contexto del Departamento del Magdalena, la agricultura de precisión se configura, así, como un marco idóneo para vincular nuevas variables biofísicas, como la hidrofobicidad foliar y la película de agua libre asociada al efecto loto en hojas de banano, con decisiones sitio-específicas de manejo hídrico y fitosanitario, contribuyendo a la innovación tecnológica, la gestión eficiente del recurso hídrico y la competitividad del sector bananero regional \cite{ref10}.
+
+\subsubsection*{Teledetección}
+\addcontentsline{toc}{subsubsection}{Teledetección}
+
+La teledetección constituye hoy uno de los pilares tecnológicos de la agricultura de precisión y, en cultivos como el banano, toma un papel protagónico al aumentar la productividad \cite{ref48,ref49}. En sentido amplio, la teledetección se define como el conjunto de técnicas que permiten obtener información de la superficie terrestre mediante sensores que no están en contacto directo con el objeto de estudio, a partir de la medida de la radiación electromagnética reflejada o emitida por dicho objeto \cite{ref50}.
+
+En agricultura, esta disciplina comprende el uso de plataformas satelitales, aeronaves tripuladas, vehículos aéreos no tripulados (UAV) y sensores proximales para registrar de forma sistemática la respuesta espectral y térmica de los cultivos, posibilitando el monitoreo de variables como vigor, área foliar, contenido de clorofila, estado hídrico y presencia de estrés biótico o abiótico \cite{ref51,ref50}. A diferencia de los métodos tradicionales de muestreo puntual, la teledetección ofrece una visión sin óptica de muestreo, continua en el espacio y recurrente en el tiempo, que permite capturar la variabilidad intra-lote y regional necesaria para el diseño de estrategias de manejo sitio-específico \cite{ref53,ref54}.
+
+Desde la perspectiva de la agricultura de precisión, la teledetección se integra como un sistema de observación remota dentro de la capa de percepción, proporcionando productos derivados como imágenes multiespectrales, hiperespectrales, de radar y térmicas que alimentan los modelos de diagnóstico y decisión \cite{ref55,ref56}.
+
+Los avances recientes en sensores de alta resolución espacial, espectral y temporal, tanto en satélites de nueva generación como en UAV, han permitido estimar con mayor exactitud variables biofísicas de los cultivos, tales como el índice de área foliar, la biomasa aérea, el contenido de nitrógeno y el estado de estrés hídrico, mediante el uso combinado de índices de vegetación, firmas espectrales detalladas, información textural y modelos de inversión radiactiva o de aprendizaje automático \cite{ref57}.
+
+En este contexto, la teledetección no se limita a la obtención de imágenes, sino que implica un flujo completo de procesamiento que incluye correcciones radiométricas y geométricas, extracción de características espectrales y espaciales, integración con datos de campo y aplicación de algoritmos de inteligencia artificial para la clasificación y cuantificación de estados del cultivo \cite{ref54,ref58}.
+
+En cultivos de banano, la teledetección ha mostrado un potencial significativo para el mapeo de áreas cultivadas, la estimación de productividad y la detección temprana de enfermedades. Estudios recientes han demostrado que la combinación de imágenes de radar de apertura sintética (SAR), sensores ópticos satelitales y fotografías multiespectrales de UAV, junto con algoritmos de \textit{machine learning} como máquinas de vectores de soporte y random forest, permite identificar con alta precisión las parcelas de banano en sistemas de pequeños productores y apoyar programas de vigilancia de enfermedades \cite{ref58,ref51}.
+
+De igual forma, revisiones específicas sobre banano destacan que los sensores remotos permiten clasificar con altas exactitudes los rodales de plantaciones comerciales, estimar variables relacionadas con la sanidad del cultivo y discriminar áreas afectadas por enfermedades foliares, aunque aún existen limitaciones y vacíos en la estimación robusta de rendimientos mediante únicamente índices de vegetación \cite{ref23,ref60}.
+
+\subsubsection*{Imágenes multiespectrales}
+\addcontentsline{toc}{subsubsection}{Imágenes multiespectrales}
+
+Una imagen multiespectral es un conjunto de bandas digitales que registran la reflectancia de la superficie en pocas (típicamente 4--10) regiones discretas del espectro electromagnético, usualmente en el visible (azul, verde, rojo), el rojo borde (\textit{red-edge}) y el infrarrojo cercano \cite{ref61,ref62}. A diferencia de las imágenes RGB convencionales, que solo representan información en 3 componentes, las imágenes multiespectrales amplían el número de bandas y las ubican en longitudes de onda específicas sensibles a pigmentos (clorofila, carotenoides), estructura del dosel y contenido de agua, lo que permite derivar índices de vegetación y otros descriptores biofísicos con mayor precisión. Esta tecnología puede implementarse en distintas plataformas (satélites, aeronaves tripuladas, UAV y sensores proximales), lo que facilita su integración en esquemas de monitoreo multiescala desde la parcela hasta regiones productivas completas \cite{ref63,ref64}.
+
+Los desarrollos recientes en agricultura de precisión se han centrado particularmente en el uso de cámaras multiespectrales embarcadas en UAV, debido a su alta resolución espacial, flexibilidad temporal y capacidad para capturar series multitemporales durante el ciclo de crecimiento \cite{ref65,ref66}.
+
+Estas imágenes permiten estimar con elevada exactitud variables como biomasa aérea, índice de área foliar, contenido relativo de clorofila y estrés hídrico, mediante índices derivados (NDVI, GNDVI, SAVI, índices \textit{red-edge}) y combinaciones con rasgos texturales. Además, estudios recientes destacan la integración de datos multiespectrales de UAV con sensores proximales de campo, evidenciando fuertes correlaciones entre los índices de vegetación derivados de imágenes aéreas y las mediciones \textit{in situ} de reflectancia o clorofila, lo que valida su uso para el diagnóstico espacial de estado nutricional y rendimiento potencial \cite{ref64,ref67,ref51}.
+
+En cuanto a procesamiento y análisis, las imágenes multiespectrales requieren una cadena metodológica que abarca correcciones radiométricas, correcciones geométricas y ortorrectificación, segmentación de parcelas o copas y cálculo de índices espectrales \cite{ref62,ref51,ref69}. Sobre estos productos se aplican técnicas de estadística espacial y algoritmos de \textit{machine learning} para tareas como clasificación de cultivos, detección de anomalías, predicción de rendimiento y mapeo de estrés biótico y abiótico \cite{ref70}. La literatura reciente subraya también desafíos técnicos relevantes, como la sensibilidad a condiciones de iluminación, la necesidad de estrategias robustas de registro entre vuelos multitemporales, la complejidad del manejo de grandes volúmenes de datos y la importancia de validar los modelos con mediciones de campo de alta calidad \cite{ref64}.
+
+\subsubsection*{Índices vegetativos}
+\addcontentsline{toc}{subsubsection}{Índices vegetativos}
+
+Los índices vegetativos representan combinaciones matemáticas normalizadas de bandas espectrales diseñadas para resaltar propiedades biofísicas del dosel vegetal, constituyendo herramientas fundamentales en el análisis de imágenes multiespectrales para agricultura de precisión \cite{ref72}.
+
+Estos buscan minimizar efectos externos como la iluminación, la topografía, el fondo de suelo y maximizar la sensibilidad a variables de interés como contenido de clorofila, biomasa, vigor o estado hídrico, a partir de las propiedades espectrales diferenciales de la vegetación sana frente a suelo desnudo o vegetación estresada \cite{ref73}.
+
+El índice más utilizado, el NDVI (\textit{Normalized Difference Vegetation Index}), se calcula como:
+
+\begin{equation}
+\mathrm{NDVI}=\frac{\mathrm{NIR}-\mathrm{RED}}{\mathrm{NIR}+\mathrm{RED}}
+\end{equation}
+
+donde NIR es la reflectancia en infrarrojo cercano y RED en rojo; valores altos ($>0.6$) indican vegetación densa y saludable, mientras que valores bajos ($<0.3$) sugieren suelo o estrés severo. Otros índices clásicos incluyen el SAVI (\textit{Soil-Adjusted Vegetation Index}), que incorpora un factor de corrección por suelo para reducir su influencia en coberturas bajas, y el GNDVI (\textit{Green Normalized Difference Vegetation Index}), más sensible a clorofila en etapas tempranas \cite{ref72,ref74}.
+
+En la Tabla~2 se presentan los índices vegetativos más comunes utilizados en agricultura de precisión, junto con sus fórmulas, rangos de valores de referencia e interpretaciones generales para el monitoreo de la salud del cultivo \cite{anr3180}.
+
+\clearpage
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{Common Vegetation Indices Used in Precision Agriculture: Formulas, Value Ranges, and Interpretation Guidelines for Crop Health Monitoring, ANR-3180 \cite{anr3180}}
+\label{tab:vegetation_indices_common}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tabular}{@{}llp{4.2cm}ccp{4.2cm}p{3.2cm}@{}}
+\toprule
+\textbf{Abreviatura} & \textbf{Nombre completo} & \textbf{Ecuación} & \makecell{\textbf{Rango}\\\textbf{saludable}} & \makecell{\textbf{Rango}\\\textbf{problemático}} & \makecell{\textbf{Aplicaciones}\\\textbf{principales}} & \makecell{\textbf{Mejor fuente}\\\textbf{de datos}} \\
+\midrule
+NDVI & Normalized Difference Vegetation Index & $(\mathrm{NIR}-\mathrm{Red})/(\mathrm{NIR}+\mathrm{Red})$ & 0.6--0.9 & $<0.4$ & Salud general de la planta, estimación de biomasa & Satélite, UAV \\
+GNDVI & Green NDVI & $(\mathrm{NIR}-\mathrm{Green})/(\mathrm{NIR}+\mathrm{Green})$ & 0.5--0.8 & $<0.3$ & Detección temprana de estrés, contenido de clorofila & Satélite, UAV, portátil \\
+NDRE & Normalized Difference Red Edge Index & $(\mathrm{NIR}-\mathrm{RedEdge})/(\mathrm{NIR}+\mathrm{RedEdge})$ & 0.3--0.6 & $<0.2$ & Estado de nitrógeno (media--tarde temporada) & Satélite, UAV, sensores espectrales \\
+EVI  & Enhanced Vegetation Index & $(2.5\times(\mathrm{NIR}-\mathrm{Red}))/(\mathrm{NIR}+6\times\mathrm{Red}-7.5\times\mathrm{Blue}+1)$ & 0.2--0.8 & $<0.15$ & Monitoreo de dosel denso & Satélite \\
+CCI  & Chlorophyll Content Index & $\mathrm{NIR}/\mathrm{RedEdge}-1$ & 5--20 & $<4$ & Deficiencia de N, Mg, Fe & Portátil, UAV \\
+MSI  & Moisture Stress Index & $\mathrm{SWIR}/\mathrm{NIR}$ & 0.5--1.2 & $>1.5$ & Monitoreo de sequía & Satélite, sensores espectrales \\
+NDMI & Normalized Difference Moisture Index & $(\mathrm{NIR}-\mathrm{SWIR})/(\mathrm{NIR}+\mathrm{SWIR})$ & 0.2--0.5 & $<0.1$ & Agua en el dosel, monitoreo de sequía & Satélite, UAV, sensores hiperespectrales \\
+CWSI & Crop Water Stress Index & $(T_{\mathrm{canopy}}-T_{\mathrm{air}})/\mathrm{VPD}$ & 0.2--0.5 & $>0.6$ & Programación de riego & Sensores térmicos \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\end{landscape}
+\clearpage
+
+\subsubsection*{Modelos computacionales}
+\addcontentsline{toc}{subsubsection}{Modelos computacionales}
+
+Los modelos computacionales representan el núcleo analítico de la agricultura de precisión moderna, constituyendo algoritmos matemáticos y estructuras de aprendizaje automático diseñados para extraer conocimiento accionable de grandes volúmenes de datos heterogéneos provenientes de teledetección, sensores IoT y mediciones de campo \cite{ref79}.
+
+En el contexto agrícola, estos modelos abarcan desde técnicas estadísticas tradicionales (regresión lineal, regresión lineal múltiple, análisis discriminante) hasta algoritmos de \textit{machine learning} supervisado y no supervisado como Random Forest, Support Vector Machines, Gradient Boosting y arquitecturas de \textit{deep learning} como redes neuronales convolucionales, recurrentes y transformers, capaces de procesar imágenes multiespectrales, series temporales y covariables ambientales para realizar tareas de clasificación (estrés, enfermedades), regresión (clorofila, rendimiento) y segmentación espacial (delimitación de zonas de manejo) \cite{ref80,ref81}.
+
+Su principal ventaja radica en la capacidad de capturar relaciones no lineales complejas y variabilidad al interior del lote que escapan a los modelos paramétricos tradicionales, permitiendo generar mapas de riesgo, pronósticos y recomendaciones sitio-específicas con exactitudes superiores al 85--95\% en validación cruzada \cite{ref79,ref82}.
+
+El flujo típico de aplicación de modelos computacionales en agricultura de precisión inicia con la parametrización (cálculo de índices vegetativos como NDVI, NDRE, texturas GLCM, estadísticos espaciales) a partir de imágenes multiespectrales preprocesadas, seguido del entrenamiento con \textit{datasets} etiquetados que integran información espectral, biofísica y de campo \cite{ref83,ref84}.
+
+Los algoritmos de \textit{ensemble} como Random Forest y XGBoost destacan por su robustez ante datos ruidosos y multicolinealidad común en teledetección, mientras que las CNN procesan directamente imágenes crudas para extraer representaciones jerárquicas automáticas, superando al \textit{machine learning} tradicional en volúmenes grandes, pero requiriendo mayor poder computacional y prevención de \textit{overfitting} mediante regularización y \textit{data augmentation} \cite{ref85,ref86,ref87}.
+
+Revisiones sistemáticas recientes confirman que los modelos híbridos, que combinan simulación de cultivos con calibración por \textit{machine learning}, reducen sistemáticamente el RMSE en predicciones de rendimiento y evapotranspiración en un 10--25\% respecto a enfoques independientes \cite{ref88,ref89}.
+
+En cultivos de banano, los modelos computacionales han demostrado alto potencial para la detección temprana de enfermedades foliares (Sigatoka negra, \textit{Fusarium} wilt) y optimización hídrica, integrando imágenes UAV multiespectrales con índices vegetativos y series climáticas locales \cite{ref23,ref90,ref91}.
+
+Estos desarrollos son particularmente pertinentes para el contexto del Magdalena, donde la alta variabilidad edafoclimática y fragmentación de lotes demanda soluciones escalables que integren datos Sentinel-2 gratuitos con vuelos UAV focalizados y mediciones proximales, generando mapas de manejo que optimicen el uso de agua y fungicidas en plantaciones bananeras.
+
+
+\clearpage
+\section*{Capítulo 3}
+\addcontentsline{toc}{section}{Capítulo 3}
+\subsection*{Materiales y métodos}
+\addcontentsline{toc}{subsection}{Materiales y métodos}
+
+\subsubsection*{Plataforma de adquisición de imágenes}
+\addcontentsline{toc}{subsubsection}{Plataforma de adquisición de imágenes}
+La adquisición de imágenes multiespectrales se realizó mediante el dron DJI Phantom 4 Multispectral (P4M), una plataforma estabilizada en 3 ejes diseñada específicamente para aplicaciones de agricultura de precisión y monitoreo ambiental (Figura~\ref{fig:p4m-plataforma}) \cite{refP4M_DJI}. Este equipo integra un sistema de imagen sincronizado de seis cámaras CMOS de 1/2.9" ---una RGB de 20 MP para referencia visible y cinco monocromáticas multiespectrales de 2.08 MP efectivos cada una (2.12 MP total)--- montadas en un gimbal estabilizado (Figura~\ref{fig:p4m-camaras}), que captura datos simultáneos en RGB y bandas multiespectrales con precisión centimétrica gracias al módulo RTK integrado y el sistema TimeSync para georreferenciación precisa \cite{refP4M}. El P4M cuenta con un tiempo de vuelo máximo de 27 minutos, alcance de transmisión OcuSync hasta 7 km (dependiendo de regulaciones locales), y un sensor solar espectral superior que compensa variaciones de irradiancia durante el vuelo (Figura~\ref{fig:p4m-sensor-solar}), garantizando consistencia en el cálculo de índices vegetativos como NDVI y NDRE \cite{refP4M}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\linewidth]{p4m.jpg}
+  \caption{Plataforma de adquisición de imágenes DJI Phantom 4 Multispectral (P4M). \textit{Fuente}. Tomado de \cite{refP4M_DJI}.}
+  \label{fig:p4m-plataforma}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{camara dji p4m.jpg}
+  \caption{Sistema de cámaras integrado del DJI Phantom 4 Multispectral (P4M). \textit{Fuente}. Tomado de \cite{refP4M}.}
+  \label{fig:p4m-camaras}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{integrated spectral sunlight sensor p4m.jpg}
+  \caption{Sensor solar espectral integrado para compensación de irradiancia durante el vuelo. \textit{Fuente}. Tomado de \cite{refP4M}.}
+  \label{fig:p4m-sensor-solar}
+\end{figure}
+
+En la Tabla~\ref{tab:p4m-bandas} se presenta el conjunto multiespectral del P4M, el cual cubre cinco bandas estrechas en el rango visible--NIR, optimizadas para el análisis de vegetación. La información fue tomada de la sección de preguntas frecuentes y de las especificaciones técnicas del fabricante \cite{refP4M_FAQ_DJI,refP4M_SPECS_DJI}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bandas multiespectrales del DJI Phantom 4 Multispectral (P4M). \textit{Fuente}. Tomado de \cite{refP4M_FAQ_DJI,refP4M_SPECS_DJI}.}
+  \label{tab:p4m-bandas}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{lll}
+      \toprule
+      Banda & Longitud de onda central (nm) & Aplicación principal \\
+      \midrule
+      Azul (B) & 450 $\pm$ 16 & Pigmentos, estrés fotooxidativo \\
+      Verde (G) & 560 $\pm$ 16 & Clorofila, vigor basal \\
+      Rojo (R) & 650 $\pm$ 16 & Absorción de clorofila, fotosíntesis \\
+      Red Edge (RE) & 730 $\pm$ 16 & Contenido de clorofila, estado nutricional \\
+      NIR (\textit{Near Infrared}) & 840 $\pm$ 26 & Estructura celular, biomasa, agua \\
+      \bottomrule
+    \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+Cada sensor multiespectral posee resolución espacial efectiva de 2.08 MP (2048 × 1536 píxeles), obturador global para minimizar distorsiones en movimiento, apertura f/2.2, ISO 100–4096 y enfoque fijo a infinito. La cámara RGB complementaria (1" CMOS, 20 MP, lente 5.74 mm equivalente 40 mm, FOV 62.7°) proporciona ortomosaicos de referencia para validación visual y fusión de datos \cite{refP4M_FAQ_DJI,refP4M_SPECS_DJI}.
+
+\subsubsection*{Diseño experimental}
+\addcontentsline{toc}{subsubsection}{Diseño experimental}
+
+Se diseñó un experimento controlado en campo con el propósito de construir un conjunto de datos con etiquetas cuantitativas de agua libre sobre hojas de banano (\textit{Musa} spp.). El experimento comprendió 44 escenas de captura organizadas en tres categorías (Tabla~\ref{tab:escenas}): una escena de referencia de fondo (escena 001) correspondiente al terreno experimental sin presencia de hojas de banano, utilizada para caracterizar el espectro de suelo y vegetación de fondo; 39 escenas controladas (escenas 002--040) en las que se aplicaron volúmenes progresivos y conocidos de agua sobre las superficies foliares presentes en la escena; y cuatro escenas no controladas (escenas 041--044) con agua regada sin cuantificar, destinadas a la predicción con el modelo calibrado. En las escenas controladas el volumen de agua se incrementó en intervalos de 5\,cm\textsuperscript{3} desde 0 hasta 60\,cm\textsuperscript{3}, empleando tres réplicas de captura independientes por cada nivel de hidratación, con lo que se generaron 13 niveles experimentales distintos con triplicados. Todas las capturas se realizaron de forma sucesiva bajo condiciones de iluminación estable para minimizar la variabilidad radiométrica inter-escena \cite{ref56}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Clasificación de las escenas del conjunto experimental. \textit{Fuente}. Elaboración propia.}
+  \label{tab:escenas}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{lclp{5.5cm}}
+      \toprule
+      Tipo de escena & Escenas & Volumen de agua (cm\textsuperscript{3}) & Descripción \\
+      \midrule
+      Fondo            & 001       & 0                    & Terreno de referencia sin hojas de banano \\
+      Controladas      & 002--040  & 0, 5, 10, \ldots, 60 & 13 niveles de hidratación, 3 réplicas cada uno \\
+      No controladas   & 041--044  & No cuantificado      & Agua regada, destinadas a predicción \\
+      \bottomrule
+    \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\subsubsection*{Preprocesamiento de imágenes multiespectrales}
+\addcontentsline{toc}{subsubsection}{Preprocesamiento de imágenes multiespectrales}
+
+Cada escena comprende cinco imágenes TIF monocanal de 1\,600 $\times$ 1\,300 píxeles con profundidad de 16 bits (uint16), correspondientes a las bandas Azul (B, 450\,nm), Verde (G, 560\,nm), Rojo (R, 650\,nm), Red Edge (RE, 730\,nm) e infrarrojo cercano (NIR, 840\,nm) del sensor P4M. Dado que las imágenes fueron adquiridas sin panel de calibración radiométrica absoluta, se aplicó normalización al rango [0,\,1] por percentiles [p\textsubscript{1}, p\textsubscript{99}] de forma independiente por banda, suprimiendo valores atípicos debidos a reflexión especular y ruido de sensor. Esta estrategia de normalización relativa es habitual en sistemas UAV multiespectrales cuando no se dispone de referencia de reflectancia absoluta, dado que conserva las relaciones espectrales inter-banda necesarias para el cálculo de índices de vegetación \cite{ref56,ref67}.
+
+\subsubsection*{Segmentación de hojas de banano mediante agrupamiento espectral}
+\addcontentsline{toc}{subsubsection}{Segmentación de hojas de banano mediante agrupamiento espectral}
+
+La segmentación de las regiones foliares del banano respecto a otros elementos de la escena ---suelo, vegetación de fondo, sombras--- se realizó en tres etapas sucesivas. La escena de referencia 001 fue excluida del proceso de calibración y entrenamiento.
+
+En la primera etapa se construyó una máscara de vegetación inicial combinando un umbral adaptativo del NDVI ---establecido dinámicamente en el percentil 40 de la distribución de NDVI de cada escena--- con la condición NDRE $>$ 0, de modo que se retuvieron únicamente los píxeles con señal positiva en la región de Red Edge, característica de tejido foliar vivo. Esta estrategia de umbralización por percentiles reduce la sensibilidad a variaciones de irradiancia entre escenas, siguiendo el enfoque reportado para cultivos tropicales con UAS \cite{ref24}.
+
+En la segunda etapa, el algoritmo \textit{k}-medias se aplicó sobre los píxeles que superaron la máscara inicial, empleando $k = 4$ grupos y un vector de cinco características espectrales con elevada sensibilidad a la fisiología del banano: el índice de Red Edge normalizado (NDRE), la razón NIR/Verde (NIR\_G), el índice de clorofila de Red Edge ($\mathrm{CI_{re}} = \mathrm{NIR/RE} - 1$), el NDVI y la reflectancia en NIR. A diferencia del enfoque estándar que selecciona el grupo con mayor media de NDVI \cite{ref73}, el método propuesto adopta la estrategia inversa: se calcula una puntuación compuesta por grupo $s = 0{,}40\cdot\overline{\mathrm{NDRE}} + 0{,}40\cdot\overline{\mathrm{NIR\_G}} + 0{,}20\cdot\overline{\mathrm{NDVI}}$ y se excluye únicamente el grupo de menor puntuación, reteniendo los tres restantes. Esta estrategia preserva los píxeles de hoja en condiciones heterogéneas de iluminación, humedad superficial y sombreado, escenarios frecuentes en el experimento al aplicar agua sobre las hojas \cite{ref24,ref70}.
+
+En la tercera etapa se aplicó postprocesamiento morfológico mediante apertura (elemento estructurante: disco de radio 3\,px para eliminar ruido fino) y cierre (disco de radio 7\,px para consolidar regiones), seguido de relleno de huecos internos. Sobre las componentes conectadas resultantes se realizó un etiquetado de instancias individuales de hoja, filtrando mediante tres criterios geométricos: área $\geq$ 3\,000\,px ($\approx 120$\,cm\textsuperscript{2} para GSD $= 2$\,cm/px), excentricidad $\geq 0{,}20$ y solidez $\geq 0{,}30$, para descartar fragmentos inconsistentes con la morfología alargada y de amplia lámina del banano \cite{ref23,ref24}.
+
+\subsubsection*{Cálculo de índices espectrales y análisis de separabilidad}
+\addcontentsline{toc}{subsubsection}{Cálculo de índices espectrales y análisis de separabilidad}
+
+Se calcularon 14 índices espectrales píxel a píxel dentro del área de la máscara de hojas segmentada. Los índices evaluados incluyeron indicadores de contenido hídrico foliar ---como el índice de diferencia normalizada de agua (NDWI) y la razón NIR/Verde (NIR\_G)---, indicadores de estado clorofílico ---NDVI, GNDVI, NDRE y CI\textsubscript{re}--- y descriptores de intensidad multiespectral como el índice de brillo (BI). El NDWI adapta la formulación original de Gao \cite{refGao1996} al sensor P4M sustituyendo la banda de onda corta media (SWIR, $\approx 1240$\,nm) por la banda Verde (560\,nm), dado que el sensor carece de cobertura SWIR:
+
+\begin{equation}
+  \mathrm{NDWI} = \frac{G - \mathrm{NIR}}{G + \mathrm{NIR}}
+  \label{eq:ndwi}
+\end{equation}
+
+\begin{equation}
+  \mathrm{GNDVI} = \frac{\mathrm{NIR} - G}{\mathrm{NIR} + G}
+  \label{eq:gndvi}
+\end{equation}
+
+\begin{equation}
+  \mathrm{NIR\_G} = \frac{\mathrm{NIR}}{G}
+  \label{eq:nirg}
+\end{equation}
+
+\begin{equation}
+  \mathrm{BI} = \sqrt{\frac{B^2 + G^2 + R^2}{3}}
+  \label{eq:bi}
+\end{equation}
+
+Para cuantificar la capacidad discriminante de cada índice entre zonas húmedas y secas dentro de la superficie foliar, se calculó la distancia de Jeffries-Matusita (JM) como medida de separabilidad espectral entre las dos clases de interés:
+
+\begin{equation}
+  d_{\mathrm{JM}} = \sqrt{2\bigl(1 - e^{-B}\bigr)}
+  \label{eq:jm}
+\end{equation}
+
+\noindent donde $B$ es la distancia de Bhattacharyya entre las distribuciones univariadas de cada clase \cite{refDalponte2023}. La distancia JM varía en el intervalo $[0,\,\sqrt{2}\approx 1{,}414]$; valores superiores a 1{,}0 se consideran indicativos de alta separabilidad, adecuada para clasificación y regresión espectral \cite{refDalponte2023}. Los cinco índices con mayor $d_{\mathrm{JM}}$ se seleccionaron como características de entrada para el modelo de estimación.
+
+\subsubsection*{Aumentación de datos espectrales}
+\addcontentsline{toc}{subsubsection}{Aumentación de datos espectrales}
+
+La disponibilidad de únicamente 39 escenas etiquetadas con volumen de agua conocido representa una limitante para el entrenamiento de modelos de regresión con alta capacidad de generalización. Para subsanar esta limitación se implementó un esquema de aumentación de datos en tres etapas, siguiendo directrices para conjuntos pequeños en teledetección \cite{refHao2023}:
+
+\textbf{(a) Remuestreo \textit{bootstrap}:} Para cada escena controlada se generaron $B = 300$ muestras mediante remuestreo con reemplazo del 70\,\% de los píxeles de hoja. Sobre cada subconjunto se calculó un vector de 25 características compuesto por la media, desviación estándar y percentiles $p_{25}$, $p_{50}$ y $p_{75}$ de los cinco índices seleccionados. El remuestreo bootstrap genera múltiples estimaciones estadísticamente equivalentes de la distribución espectral de cada escena, estrategia que descansa en el teorema central del límite para la aproximación de la distribución de estadísticos muestrales \cite{refBurnett2021}.
+
+\textbf{(b) Ruido espectral gaussiano:} A cada conjunto de muestras bootstrap se añadieron dos copias perturbadas con ruido gaussiano de media cero y $\sigma = 1\,\%$ de la desviación estándar de cada característica, simulando la variabilidad radiométrica del sensor y fluctuaciones menores de irradiancia entre capturas \cite{refHao2023}.
+
+\textbf{(c) Mezclado espectral (\textit{mixup}):} Para crear muestras en niveles de hidratación intermedios no observados directamente, se interpolaron características y etiquetas entre pares de escenas con distintos volúmenes de agua mediante combinación lineal convexa:
+
+\begin{equation}
+  \mathbf{x}_{\mathrm{mix}} = \lambda\,\mathbf{x}_a + (1-\lambda)\,\mathbf{x}_b, \quad
+  y_{\mathrm{mix}} = \lambda\,y_a + (1-\lambda)\,y_b, \quad
+  \lambda \sim \mathrm{Beta}(2,\,2)
+  \label{eq:mixup}
+\end{equation}
+
+\noindent donde $\mathbf{x}_a$, $\mathbf{x}_b$ son vectores de características de dos escenas distintas, $y_a$, $y_b$ sus volúmenes de agua respectivos (cm\textsuperscript{3}), y $\lambda$ un coeficiente de interpolación concentrado alrededor de 0{,}5 \cite{refHao2023}. El proceso combinado generó aproximadamente 37\,250 muestras de entrenamiento a partir de las 39 escenas originales.
+
+\subsubsection*{Modelo de estimación cuantitativa de agua libre}
+\addcontentsline{toc}{subsubsection}{Modelo de estimación cuantitativa de agua libre}
+
+Se evaluaron tres modelos de regresión supervisada para estimar el volumen de agua libre (cm\textsuperscript{3}) a partir de los vectores de 25 características espectrales: regresión lineal múltiple (RLM), regresión polinomial de grado 2 con expansión de características (RPol), y el algoritmo \textit{Random Forest} con 100 árboles de decisión (RF). Los modelos RLM y RPol se precedieron de estandarización \textit{z-score} (media cero, varianza unitaria) de las características de entrada; el RF no requiere normalización por su naturaleza basada en particiones de orden \cite{refLiu2025}.
+
+La validación se realizó mediante validación cruzada dejando-uno-fuera a nivel de nivel de agua (LOO-CV), de modo que en cada iteración se excluía el grupo de tres réplicas correspondiente a un nivel de hidratación del conjunto de entrenamiento y se evaluaba la predicción sobre él. Esta estrategia es la recomendada para modelos de regresión espectral con tamaños de muestra pequeños, pues maximiza la utilización de datos disponibles para entrenamiento al tiempo que produce estimaciones insesgadas del error de generalización \cite{refBurnett2021}. Las métricas de evaluación fueron la raíz del error cuadrático medio (RMSE), el error absoluto medio (MAE) y el coeficiente de determinación ($R^2$):
+
+\begin{equation}
+  \mathrm{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\left(\hat{y}_i - y_i\right)^2}
+  \label{eq:rmse}
+\end{equation}
+
+\begin{equation}
+  \mathrm{MAE} = \frac{1}{N}\sum_{i=1}^{N}\left|\hat{y}_i - y_i\right|
+  \label{eq:mae}
+\end{equation}
+
+\begin{equation}
+  R^2 = 1 - \frac{\displaystyle\sum_{i=1}^{N}(\hat{y}_i - y_i)^2}{\displaystyle\sum_{i=1}^{N}(\bar{y} - y_i)^2}
+  \label{eq:r2}
+\end{equation}
+
+\noindent donde $\hat{y}_i$ es el valor predicho, $y_i$ el valor real y $\bar{y}$ la media de los valores reales. El modelo con mejores métricas LOO-CV se seleccionó para predecir el volumen de agua en las escenas no controladas, cuyo resultado se expresó también como lámina de agua equivalente en milímetros:
+
+\begin{equation}
+  L_{\mathrm{agua}} \,[\mathrm{mm}] = \frac{V_{cc}}{n_{px}\cdot \mathrm{GSD}_{cm}^{2}} \times 10
+  \label{eq:lamina}
+\end{equation}
+
+\noindent donde $V_{cc}$ es el volumen estimado (cm\textsuperscript{3}), $n_{px}$ el número de píxeles de hoja en la máscara, $\mathrm{GSD}_{cm}$ el tamaño de píxel en cm (valor nominal de 2{,}0\,cm/px para la altura de vuelo empleada) y el factor 10 convierte la relación cm\textsuperscript{3}/cm\textsuperscript{2} a milímetros de lámina.
+
+\clearpage
+\section*{Capítulo 4}
+\addcontentsline{toc}{section}{Capítulo 4}
+\subsection*{Resultados y discusión}
+\addcontentsline{toc}{subsection}{Resultados y discusión}
+
+\subsubsection*{Segmentación de hojas de banano}
+\addcontentsline{toc}{subsubsection}{Segmentación de hojas de banano}
+
+El algoritmo de segmentación propuesto permitió identificar satisfactoriamente las hojas de banano en la totalidad de las 43 escenas con vegetación (escenas 002--044), discriminándolas de suelo expuesto, vegetación de fondo y sombras. La estrategia de excluir el grupo de menor puntuación espectral compuesta en el agrupamiento \textit{k}-medias ---en lugar de seleccionar únicamente el grupo de mayor NDVI--- permitió recuperar píxeles de hoja bajo condiciones variables de humedad superficial, donde el incremento en reflectancia Verde y la reducción en NIR inducidos por la lámina de agua tienden a degradar los valores de NDVI y llevarían a la exclusión incorrecta de zonas húmedas con el enfoque convencional. La incorporación de NDRE y NIR\_G como características discriminantes aportó especificidad espectral al banano respecto a la vegetación de fondo, en coherencia con hallazgos previos de segmentación foliar en cultivos tropicales con imágenes multiespectrales de UAS \cite{ref24,ref70}.
+
+La escena de referencia 001, correspondiente al terreno experimental sin vegetación de banano, registró detecciones residuales de vegetación baja que fueron correctamente identificadas como no pertenecientes al cultivo de interés mediante los criterios geométricos de filtrado (área mínima, excentricidad y solidez). Dicha escena fue excluida del conjunto de calibración. Las instancias de hoja identificadas en las escenas controladas presentaron formas consistentes con la morfología alargada y de amplia lámina del banano, con múltiples instancias detectadas por escena, lo que valida la capacidad del etiquetado por componentes conectadas para segmentar individuos foliares en escenas con superposición parcial de hojas \cite{ref23}.
+
+La Figura~\ref{fig:compuesto-seg} ilustra los resultados del proceso de segmentación aplicado a la escena 034 (50\,cm\textsuperscript{3} de agua aplicada), donde se aprecia la composición en falso color NIR-R-G, los mapas de NDVI y NDWI, la máscara foliar resultante, el índice NIR\_G con la región de hoja resaltada y el mapa de instancias individuales detectadas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_tesis_01_compuesto_segmentacion.png}
+  \caption{Resultados del procesamiento de la escena 034 (50\,cm\textsuperscript{3} de agua aplicada). \textit{Fila superior}: composición en falso color NIR-R-G, mapa NDVI y mapa NDWI sobre la escena completa. \textit{Fila inferior}: máscara foliar superpuesta al falso color, mapa del índice NIR/G con mejor separabilidad JM ($d_{\mathrm{JM}} = 1{,}236$) dentro del área foliar, e instancias individuales de hoja etiquetadas por componentes conectadas. \textit{Fuente}. Elaboración propia.}
+  \label{fig:compuesto-seg}
+\end{figure}
+
+\subsubsection*{Separabilidad espectral y selección de índices}
+\addcontentsline{toc}{subsubsection}{Separabilidad espectral y selección de índices}
+
+El análisis de separabilidad espectral mediante la distancia de Jeffries-Matusita entre píxeles húmedos y secos dentro de la máscara foliar reveló diferencias sustanciales en la capacidad discriminante de los 14 índices evaluados. Los cinco índices con mayor $d_{\mathrm{JM}}$ alcanzaron valores superiores a 1{,}0, umbral indicativo de alta separabilidad en teledetección \cite{refDalponte2023} (Tabla~\ref{tab:jm-indices}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Distancia de Jeffries-Matusita (JM) de los cinco índices espectrales con mayor separabilidad entre zonas húmedas y secas en la máscara foliar, seleccionados como características para el modelo de estimación. \textit{Fuente}. Elaboración propia.}
+  \label{tab:jm-indices}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{clcc}
+      \toprule
+      Posición & Índice & $d_{\mathrm{JM}}$ & Evaluación \\
+      \midrule
+      1 & NIR\_G $= \mathrm{NIR}/G$                             & 1{,}236 & Alta separabilidad \\
+      2 & NDWI $= (G - \mathrm{NIR})/(G + \mathrm{NIR})$       & 1{,}227 & Alta separabilidad \\
+      3 & GNDVI $= (\mathrm{NIR} - G)/(\mathrm{NIR} + G)$      & 1{,}227 & Alta separabilidad \\
+      4 & MNDWI\_RE $= (G - \mathrm{NIR})/(G + \mathrm{NIR} + RE)$ & 1{,}146 & Alta separabilidad \\
+      5 & BI $= \sqrt{(B^2 + G^2 + R^2)/3}$                       & 1{,}063 & Alta separabilidad \\
+      \bottomrule
+    \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+El índice NIR\_G obtuvo la mayor separabilidad ($d_{\mathrm{JM}} = 1{,}236$). Este resultado refleja que la presencia de agua libre en la superficie foliar produce una reducción de la reflectancia NIR ---por absorción del agua en ese rango espectral--- junto a un incremento de la reflectancia Verde por reflexión especular, alterando la razón entre ambas bandas de forma proporcional al espesor de la lámina de agua \cite{refGao1996,refWang2025}. El NDWI y el GNDVI obtuvieron valores de $d_{\mathrm{JM}}$ idénticos (1{,}227), lo que era previsible dada su equivalencia matemática: $\mathrm{NDWI} = -\mathrm{GNDVI}$, por lo que ambos contienen idéntica información espectral y únicamente difieren en signo. La inclusión del índice de brillo entre los cinco primeros ($d_{\mathrm{JM}} = 1{,}063$) es atribuible al incremento de reflexión especular en los píxeles con película de agua superficial, que eleva la intensidad promedio de todas las bandas del visible--NIR. Este mecanismo de detección es indirecto, al no estar fundamentado en la absorción directa de agua sino en su efecto sobre la geometría de reflexión. La ausencia de una banda SWIR ($\lambda > 1300$\,nm) en el sensor P4M ---región de máxima absorción del agua líquida--- constituye la principal limitante espectral del sistema \cite{refGao1996,ref57}.
+
+La Figura~\ref{fig:jm-ranking} presenta el ranking completo de separabilidad JM para los 14 índices evaluados, destacando los cinco seleccionados para el modelo y el umbral de alta separabilidad ($d_{\mathrm{JM}} = 1{,}0$). La Figura~\ref{fig:indices-agua} muestra los mapas espaciales de los cinco índices seleccionados sobre la escena 034, permitiendo apreciar los patrones de distribución de la película de agua dentro de la máscara foliar.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_tesis_03_separabilidad_jm.png}
+  \caption{Ranking de separabilidad espectral de Jeffries-Matusita ($d_{\mathrm{JM}}$) para los 14 índices espectrales evaluados. Las barras azul oscuro corresponden a índices con alta separabilidad ($d_{\mathrm{JM}} \geq 1{,}0$); las barras azul claro a separabilidad moderada (0{,}7--1{,}0) y las grises a baja ($< 0{,}7$). La línea roja discontinua marca el umbral de alta separabilidad; la línea punteada gris el máximo teórico ($\sqrt{2} \approx 1{,}414$). \textit{Fuente}. Elaboración propia.}
+  \label{fig:jm-ranking}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_tesis_02_indices_agua.png}
+  \caption{Mapas espaciales de los cinco índices espectrales de mayor separabilidad JM calculados sobre la máscara foliar de la escena 034 (50\,cm\textsuperscript{3} de agua). Cada mapa normaliza el rango de valores al percentil [2, 98] dentro de la región foliar. El contorno blanco delimita la máscara de hoja; las zonas fuera de la máscara se muestran como NaN (gris claro). Los gradientes de color dentro de la máscara reflejan la variabilidad espectral asociada a la distribución no homogénea de la película de agua sobre la superficie foliar. \textit{Fuente}. Elaboración propia.}
+  \label{fig:indices-agua}
+\end{figure}
+
+\subsubsection*{Dataset aumentado y entrenamiento}
+\addcontentsline{toc}{subsubsection}{Dataset aumentado y entrenamiento}
+
+La aplicación del esquema de aumentación de datos sobre las 39 escenas controladas generó un total de aproximadamente 37\,250 muestras de entrenamiento (Tabla~\ref{tab:aug-resumen}). Este incremento en la cardinalidad del conjunto ---factor de $\approx 955\times$ respecto al número original de escenas etiquetadas--- permitió al modelo explorar una distribución más completa del espacio de características espectrales bajo cada nivel de hidratación, reduciendo el riesgo de sobreajuste por escasez de datos \cite{refHao2023,refBurnett2021}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen del proceso de aumentación de datos espectrales a partir de 39 escenas controladas. \textit{Fuente}. Elaboración propia.}
+  \label{tab:aug-resumen}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{lrr}
+      \toprule
+      Técnica de aumentación & Muestras por escena & Total (39 escenas) \\
+      \midrule
+      Bootstrap (300 muestras) + ruido gaussiano ($\times$2 copias) & $\approx 900$ & $\approx 35\,100$ \\
+      Mezclado espectral (\textit{mixup}) entre pares de escenas    & \multicolumn{2}{c}{$\approx 2\,150$ adicionales} \\
+      \midrule
+      \textbf{Total} & --- & $\approx\mathbf{37\,250}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+\subsubsection*{Evaluación del modelo de estimación cuantitativa}
+\addcontentsline{toc}{subsubsection}{Evaluación del modelo de estimación cuantitativa}
+
+Los resultados de la validación cruzada LOO-CV para los tres modelos evaluados se presentan en la Tabla~\ref{tab:loocv-metricas}. La regresión lineal múltiple obtuvo el mejor desempeño global ($\mathrm{RMSE} = 12{,}15$\,cm\textsuperscript{3}, $\mathrm{MAE} = 9{,}57$\,cm\textsuperscript{3}, $R^2 = 0{,}578$), seguida del \textit{Random Forest} ($\mathrm{RMSE} = 13{,}03$\,cm\textsuperscript{3}, $\mathrm{MAE} = 8{,}58$\,cm\textsuperscript{3}, $R^2 = 0{,}515$). La regresión polinomial de grado 2 exhibió sobreajuste severo ($\mathrm{RMSE} = 33{,}17$\,cm\textsuperscript{3}, $R^2 = -2{,}143$), con un coeficiente de determinación negativo que evidencia un rendimiento inferior al modelo trivial de la media. El sobreajuste del modelo polinomial es atribuible a la expansión cuadrática de las 25 características originales que genera 325 términos de segundo orden, excediendo con creces la capacidad de generalización disponible para el tamaño del conjunto de validación \cite{refLiu2025}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Métricas de validación cruzada LOO-CV por modelo de regresión para la estimación del volumen de agua libre (cm\textsuperscript{3}). En negrita el mejor valor por columna. \textit{Fuente}. Elaboración propia.}
+  \label{tab:loocv-metricas}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{lccc}
+      \toprule
+      Modelo & RMSE (cm\textsuperscript{3}) & MAE (cm\textsuperscript{3}) & $R^2$ \\
+      \midrule
+      Regresión lineal múltiple (RLM)      & \textbf{12{,}15} & 9{,}57 & \textbf{0{,}578} \\
+      \textit{Random Forest} (100 árboles) & 13{,}03 & \textbf{8{,}58} & 0{,}515 \\
+      Regresión polinomial grado 2 (RPol)  & 33{,}17 & --- & $-$2{,}143 \\
+      \bottomrule
+    \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+El RMSE de 12{,}15\,cm\textsuperscript{3} equivale al 20{,}25\,\% del rango experimental (0--60\,cm\textsuperscript{3}), mientras que el coeficiente $R^2 = 0{,}578$ indica que el modelo explica el 57{,}8\,\% de la varianza en el volumen de agua. Estos valores deben interpretarse en el contexto del desafío que implica la estimación indirecta de agua superficial con un sensor sin banda SWIR. Investigaciones similares de estimación cuantitativa de contenido de agua en hoja con imágenes multiespectrales de UAV reportan $R^2$ en el rango 0{,}45--0{,}72 con modelos de regresión lineal o \textit{Random Forest} \cite{refWang2025,ref67}, posicionando el resultado obtenido dentro del intervalo documentado para este tipo de aplicación. La regresión lineal múltiple fue seleccionada como modelo definitivo para la predicción en las escenas no controladas. La Figura~\ref{fig:loocv} presenta el gráfico de dispersión de los valores reales frente a los predichos por el modelo lineal en la validación LOO-CV.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{fig_tesis_04_calibracion_loocv.png}
+  \caption{Diagrama de dispersión real vs.\ predicho para la regresión lineal múltiple en validación cruzada LOO-CV (39 escenas controladas). Cada punto representa una escena; el color indica el volumen de agua real según la escala de color. La línea discontinua negra es la referencia de predicción perfecta (1:1); la banda gris transparente corresponde a la franja $\pm$RMSE (12{,}15\,cm\textsuperscript{3}). Las métricas del modelo se muestran en el recuadro superior izquierdo. \textit{Fuente}. Elaboración propia.}
+  \label{fig:loocv}
+\end{figure}
+
+\subsubsection*{Estimación de agua libre en escenas no controladas}
+\addcontentsline{toc}{subsubsection}{Estimación de agua libre en escenas no controladas}
+
+La aplicación del modelo de regresión lineal múltiple sobre las cuatro escenas no controladas produjo las estimaciones de volumen y lámina de agua libre presentadas en la Tabla~\ref{tab:predicciones}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estimación del volumen y lámina de agua libre en escenas no controladas mediante el modelo de regresión lineal múltiple calibrado. \textit{Fuente}. Elaboración propia.}
+  \label{tab:predicciones}
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{tabular}{ccc}
+      \toprule
+      Escena & Volumen estimado (cm\textsuperscript{3}) & Lámina equivalente $L_{\mathrm{agua}}$ (mm) \\
+      \midrule
+      041 & 52{,}4 & 0{,}0037 \\
+      042 &  0{,}0 & 0{,}0000 \\
+      043 & 31{,}4 & 0{,}0016 \\
+      044 & 22{,}3 & 0{,}0010 \\
+      \bottomrule
+    \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+Las estimaciones de las escenas 041, 043 y 044 se encuentran dentro del rango de calibración del modelo (0--60\,cm\textsuperscript{3}), lo que indica niveles de hidratación superficial comparables a los del experimento controlado. La escena 042 arrojó una predicción de 0{,}0\,cm\textsuperscript{3}, interpretable como un estado espectral indistinguible de la condición de hoja seca. Este resultado puede explicarse por una mayor evaporación superficial entre la aplicación del agua y el momento de la captura, o por condiciones geométricas de iluminación que atenuaron las señales de reflexión especular características de la película de agua.
+
+Los valores de lámina equivalente $L_{\mathrm{agua}}$ oscilaron entre 0 y 0{,}0037\,mm. Estos valores se encuentran varios órdenes de magnitud por debajo de la lámina típica de agua libre visible en condiciones de campo (0{,}1--1{,}0\,mm) \cite{ref21,ref18}. La discrepancia se debe principalmente a que el denominador de la ecuación~\eqref{eq:lamina} emplea el área total de la máscara foliar, incluyendo zonas secas, mientras que el agua real se distribuye heterogéneamente sobre una fracción de la superficie. Una estimación más precisa de la lámina requeriría restringir $n_{px}$ al área detectada como húmeda, o calibrar el GSD para la altura de vuelo real del experimento. La Figura~\ref{fig:predicciones} resume visualmente las estimaciones de volumen para las cuatro escenas no controladas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{fig_tesis_05_predicciones.png}
+  \caption{Estimaciones de volumen de agua libre (cm\textsuperscript{3}) para las cuatro escenas no controladas (041--044) obtenidas con el modelo de regresión lineal múltiple calibrado. Las etiquetas sobre cada barra indican el volumen estimado; los valores en gris itálico corresponden a la lámina equivalente en µm. La línea roja discontinua señala el límite superior del rango de calibración (60\,cm\textsuperscript{3}). La escena 042 presentó características espectrales equivalentes a la condición de hoja seca, con predicción de 0\,cm\textsuperscript{3}. \textit{Fuente}. Elaboración propia.}
+  \label{fig:predicciones}
+\end{figure}
+
+\subsubsection*{Discusión}
+\addcontentsline{toc}{subsubsection}{Discusión}
+
+Los resultados obtenidos demuestran la viabilidad de estimar cuantitativamente la película de agua libre en hojas de banano a partir de índices espectrales calculados con imágenes multiespectrales de UAV, a través de un modelo de regresión lineal calibrado con datos experimentales controlados. La superioridad de la regresión lineal frente al \textit{Random Forest} y al modelo polinomial sugiere que la relación entre el espacio de características espectrales seleccionado y el volumen de agua libre es predominantemente lineal en el rango experimental estudiado (0--60\,cm\textsuperscript{3}), resultado coherente con la naturaleza aditiva de los cambios de reflectancia bajo capas progresivas de agua superficial \cite{refGao1996}. Esta linealidad en el rango evaluado concuerda con los patrones reportados por Wang et al. \cite{refWang2025} para la estimación de contenido de agua foliar en maíz con imágenes UAV multiespectrales.
+
+La capacidad predictiva moderada del modelo ($R^2 = 0{,}578$) está principalmente condicionada por la ausencia de cobertura SWIR en el sensor P4M. La absorción específica del agua líquida en la región SWIR ($\lambda > 1300$\,nm) supera en uno a dos órdenes de magnitud la absorción en el NIR ($\approx 840$\,nm) \cite{refGao1996}, por lo que sensores con banda SWIR ---hiperespectrales o satélites como Sentinel-2--- proporcionan índices de agua foliar con mayor sensibilidad y linealidad \cite{ref57}. La detección con el P4M opera de forma indirecta: utiliza el efecto de la película de agua sobre la razón Verde/NIR y sobre la reflexión especular (BI), mecanismos más débiles y más afectados por la geometría de la escena y la variabilidad de la superficie foliar del banano. El modelo de cera superficial de la hoja de banano (\textit{Janus wettability}) influye directamente sobre la forma en que el agua se distribuye sobre la hoja \cite{ref25}, lo que introduce variabilidad espectral no controlada que dificulta la calibración del modelo.
+
+La aumentación de datos implementada fue esencial para superar la limitación del conjunto de calibración pequeño (39 escenas). La combinación de bootstrap, ruido gaussiano y \textit{mixup} espectral generó un conjunto de entrenamiento de $\approx$37\,250 muestras, estrategia que ha demostrado mejorar la generalización de modelos de regresión espectral en contextos con muestras escasas \cite{refHao2023,refBurnett2021}.
+
+El enfoque propuesto presenta ventajas operativas frente a los métodos convencionales de medición de humedad foliar ---sensores de resistencia o capacitancia, modelos meteorológicos basados en temperatura y humedad relativa \cite{ref21,ref33}, o técnicas de imagen de alta resolución en campo \cite{ref34,ref35}---: permite estimación no invasiva a escala de parcela desde imágenes aéreas, sin requerir contacto físico con las plantas ni acceso a campo durante la captura. Esta capacidad es relevante para la gestión fitosanitaria del cultivo de banano, cuya principal enfermedad fúngica, la Sigatoka negra (\textit{Pseudocercospora fijiensis}), requiere una duración mínima de la película de agua foliar para la germinación de esporas e infección \cite{ref10,ref11}. El monitoreo automatizado de la hidratación foliar superficial mediante imágenes multiespectrales de dron constituye, por tanto, un aporte con potencial aplicación directa en sistemas de alerta temprana y manejo integrado de enfermedades en el cultivo de banano \cite{ref10,ref90}.
+
+\clearpage
+\section*{Conclusiones}
+\addcontentsline{toc}{section}{Conclusiones}
+
+La presente investigación demostró la viabilidad de estimar cuantitativamente la película de agua libre en hojas de banano (\textit{Musa} spp.) mediante imágenes multiespectrales adquiridas con el UAV DJI Phantom 4 Multispectral. El protocolo de adquisición implementado resultó reproducible y operacionalmente viable: el sistema de seis cámaras sincronizadas y el sensor solar de compensación de irradiancia garantizaron la captura simultánea de las cinco bandas espectrales (450--840\,nm) bajo condiciones de iluminación estable, generando un conjunto de calibración con 13 niveles de hidratación distintos y triplicados por nivel a partir de 44 escenas consecutivas. La normalización radiométrica por percentiles [p\textsubscript{1}, p\textsubscript{99}] compensó adecuadamente la ausencia de panel de calibración absoluta, conservando las relaciones inter-banda necesarias para el cálculo de índices espectrales \cite{ref56,ref67}.
+
+Entre los 14 índices espectrales evaluados, el índice NIR/Verde (NIR\_G) obtuvo la mayor separabilidad espectral entre zonas húmedas y secas dentro de la máscara foliar ($d_\mathrm{JM} = 1{,}236$), lo que confirma que la razón entre la reflectancia NIR y la reflectancia verde captura de forma más directa el efecto de la película de agua sobre la superficie foliar del banano: la película reduce la reflectancia NIR por absorción parcial e incrementa la reflectancia verde por reflexión especular, alterando la razón entre ambas bandas de forma proporcional al espesor de la lámina. El NDWI y el GNDVI, matemáticamente equivalentes ($\mathrm{NDWI} = -\mathrm{GNDVI}$), alcanzaron $d_\mathrm{JM} = 1{,}227$, confirmando que el cociente NIR/Verde es el descriptor espectral central para este problema. Los cinco índices con $d_\mathrm{JM} \geq 1{,}0$ (NIR\_G, NDWI, GNDVI, MNDWI\_RE y BI) superaron el umbral de alta separabilidad, mientras que los nueve restantes permanecieron por debajo, evidenciando que no toda la información espectral del sensor P4M es igualmente sensible a la película de agua libre. La estimación de lámina mediante la conversión $L_\mathrm{agua} = V_{cc}/(n_{px} \cdot \mathrm{GSD}_{cm}^{2}) \times 10$ arrojó valores del orden de $10^{-3}$\,mm, resultado que pone de manifiesto que una estimación precisa de la lámina requiere restringir $n_{px}$ al área efectivamente húmeda dentro de la máscara foliar, lo cual constituye un refinamiento pendiente para trabajo futuro.
+
+El algoritmo de segmentación propuesto superó la limitación del enfoque convencional basado exclusivamente en NDVI al adoptar una estrategia de exclusión del grupo de menor puntuación espectral en el agrupamiento \textit{k}-medias ($k = 4$) sobre características banana-específicas (NDRE, NIR\_G, CI\textsubscript{re}), logrando discriminar hojas de banano de la vegetación de fondo incluso bajo condiciones de humedad superficial variable. El etiquetado por componentes conectadas con filtros geométricos (área mínima de 3\,000\,px, excentricidad y solidez) permitió identificar instancias individuales de hoja en escenas con múltiples hojas superpuestas. El modelo de regresión lineal múltiple, calibrado sobre 37\,250 muestras generadas mediante aumentación de datos (bootstrap, ruido gaussiano y \textit{mixup} espectral) a partir de 39 escenas controladas, estimó el volumen de agua libre con $R^2 = 0{,}578$ y RMSE $= 12{,}15$\,cm\textsuperscript{3} en validación cruzada LOO-CV. La superioridad del modelo lineal frente al \textit{Random Forest} ($R^2 = 0{,}515$) y, especialmente, frente al modelo polinomial de grado~2 ($R^2 = -2{,}143$) indica que la relación espectro--agua es predominantemente lineal en el rango experimental estudiado (0--60\,cm\textsuperscript{3}), y que modelos de mayor complejidad incurren en sobreajuste severo con el tamaño de conjunto disponible \cite{refLiu2025}.
+
+El RMSE obtenido equivale al 20{,}25\,\% del rango experimental y el coeficiente $R^2 = 0{,}578$ es consistente con el intervalo documentado en la literatura para estimaciones de contenido hídrico foliar con imágenes multiespectrales de UAV sin cobertura SWIR ($R^2 \in [0{,}45,\,0{,}72]$, \cite{refWang2025,ref67}). Frente a los métodos convencionales, el enfoque propuesto ofrece ventajas operativas concretas: no requiere instalación de sensores físicos en el dosel ---eliminando así la cobertura espacial puntual de los sensores de resistencia o capacitancia---, no depende de redes de estaciones agrometeorológicas con densidad insuficiente para mapas a escala de parcela, y produce mapas espaciales de hidratación foliar sobre toda la cobertura capturada en un vuelo. La limitante fundamental identificada es la ausencia de una banda SWIR ($\lambda > 1300$\,nm) en el sensor P4M, que obliga a una detección indirecta ---por reflexión especular y cambios en la razón Verde/NIR--- con sensibilidades entre 10 y 100 veces menores que las obtenidas con sensores hiperespectrales o satélites con cobertura SWIR \cite{refGao1996,ref57}.
+
+En perspectiva, la incorporación de un sensor con cobertura SWIR ---disponible en plataformas hiperespectrales de UAV o en satélites de mediana resolución como Sentinel-2--- permitiría aplicar índices de agua basados en la absorción directa del agua líquida, con potencial de mejorar sustancialmente el $R^2$ y reducir el RMSE del modelo. El enriquecimiento del conjunto de calibración con mayor variabilidad en condiciones de iluminación, estado fenológico y variedad de banano permitiría explorar modelos no lineales sin riesgo de sobreajuste. Asimismo, la restricción de $n_{px}$ al área húmeda detectada dentro de la máscara foliar mejoraría la representatividad de las estimaciones de lámina de agua, facilitando su comparabilidad con las medidas de duración de mojado foliar (LWD) empleadas en modelos epidemiológicos de Sigatoka negra \cite{ref10,ref21}. En conjunto, los resultados de esta investigación establecen una base metodológica sólida para el desarrollo de sistemas de monitoreo fitosanitario de precisión en el cultivo de banano del Caribe colombiano mediante teledetección multiespectral con UAV \cite{ref90}.
+
+\clearpage
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\printbibliography[heading=none]
+
+\end{document}

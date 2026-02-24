@@ -1,0 +1,10 @@
+Desarrollar un modelo computacional para estimar la película de agua libre en hojas de banano utilizando imágenes multiespectrales.
+
+Objetivos específicos
+-	Definir un protocolo para la adquisición de imágenes multiespectrales que permita la captura de las imágenes de los cultivos manteniendo una estandarización en la toma de las imágenes.
+
+-	Comparar diversos índices vegetativos presentes en la literatura y sus equivalencias en mm de agua para determinar el índice vegetativo que mejor se adapta para estimar la película de agua libre en las hojas de banano.
+
+-	Desarrollar un algoritmo para estimar la película de agua libre en las hojas de banano utilizando el índice definido que permita estimar cuantitativamente la película de agua libre en hojas de banano.
+
+-	Evaluar la precisión y eficiencia del método desarrollado con otros métodos tradicionales de estimación de la película de agua, como los sensores de lámina de agua, para identificar las ventajas y limitaciones de cada enfoque.
